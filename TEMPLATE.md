@@ -137,6 +137,52 @@ Ang uban pang kolor (mga linya, anino, gradient) kay **awtomatikong gisagol** gi
 
 Kung `"googleFontsUrl": ""`, gamiton ang font sa device (paspas, ug walay download).
 
+## 🖼️ Hero photo, photo credits, ug kalingin sa suok
+
+**Dako nga photo sa ibabaw (hero):** idugang sa `business`:
+```json
+"heroImage": {
+  "src": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=70",
+  "position": "center 60%",
+  "credit": { "name": "Guilherme Petri", "profile": "https://unsplash.com/@guipetri", "source": "Unsplash", "sourceUrl": "https://unsplash.com/photos/PtOfbGkU3uI" }
+}
+```
+- `src`: local file (`images/hero.webp`) o `https://` link
+- `position`: unsa nga bahin sa photo ang makita (`center`, `center 30%` = mas taas, `center 70%` = mas ubos)
+- Awtomatikong butangan og **itom nga layer** sa brand color aron **mabasa** ang puti nga text
+- Ang **credit** sa hero kay mogawas sa **footer**
+
+**Credit sa gallery photos:** idugang ang `"credit": { ... }` sa matag image. Mogawas ang *"Photo by NAME on Unsplash"* sa ubos sa hulagway.
+
+**Kalingin sa mga suok:** `"style": { "radius": "4px" }`
+| Value | Dating | Para sa |
+|---|---|---|
+| `4px` | Hait, elegante | Salon, law office, boutique |
+| `12px` | Balanse (default) | Kadaghanan |
+| `16px`–`20px` | Humok, relaxed, friendly | Resort, school, café |
+
+---
+
+## 📜 Libre nga photos: mga balaod
+
+**Unsplash** (unsplash.com) ug **Pexels** (pexels.com): libre, apan **naay balaod**.
+
+| ✅ Pwede | ❌ Dili pwede |
+|---|---|
+| Gamiton sa website, Facebook, flyer, ug ads, **bisan pang-negosyo** | **Ibaligya** ang photo nga wala giusab (poster, print, sticker, t-shirt nga photo ra ang sulod) |
+| **Usbon** (i-crop, i-filter, butangan og text) | Ibutang sa **laing stock photo site** o maghimo og **kakompetensya** nga app |
+| Walay bayad, **walay pangayo og permiso** | Ipakita nga ang **tawo sa photo** nag-**endorse** sa imong negosyo, o gamiton sila sa **dili maayo** nga paagi |
+| **Credit:** dili obligado, apan **maayo kaayo** ug gipasalamatan | Gamiton isip **logo** o **trademark** |
+
+⚠️ **Mga lit-ag nga angay likayan:**
+1. **Unsplash+** (naay ✚ o "Unsplash+" nga marka, gikan sa `plus.unsplash.com`) kay **BAYARAN**. Sa search, idugang ang `?license=free` sa URL. Sa photo page, pangitaa ang **"Free to use under the Unsplash License"**.
+2. **Photos gikan sa brand o tinuod nga negosyo** (pananglitan account sa usa ka resort o kompanya): **ayaw gamita** alang sa laing negosyo.
+3. **Tinuod nga lugar ≠ imong negosyo.** Ang photo sa El Nido lagoon kay **dili** photo sa imong resort. Para sa **tinuod nga client**, gamita ang **ilang kaugalingong photos**. Kung dili, **sayop nga advertising** kini.
+4. **Mga tawo sa photo:** ang model release dili garantiya. Ayaw gamita ang nawong sa tawo para sa **sensitibo** nga topic (sakit, utang, politika).
+5. **Google Images ≠ libre!** Kadaghanan naay copyright. Unsplash ug Pexels ra (o ang client mismo) ang gigikanan.
+
+💡 Ang licenses kay **mausab sa panahon**. Basaha ang opisyal: **https://unsplash.com/license** ug **https://www.pexels.com/license/**
+
 ---
 
 ## ⚠️ Kasagarang sayop

@@ -62,7 +62,11 @@ body {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem; /* so the sticky header does not cover section titles */
+  scroll-padding-top: 7.5rem; /* so the sticky header (1 or 2 lines on phones) does not cover section titles */
+}
+
+@media (min-width: 640px) {
+  html { scroll-padding-top: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,9 +145,16 @@ a:focus-visible,
 
 .header-inner {
   display: flex;
+  flex-wrap: wrap;   /* long business names or menu labels: the menu moves to a 2nd line */
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  column-gap: 0.5rem;
+}
+
+/* Never break a name or menu label in the middle ("Stay / info") */
+.brand,
+.nav-list a {
+  white-space: nowrap;
 }
 
 .brand {
@@ -158,9 +169,10 @@ a:focus-visible,
 
 .nav-list {
   list-style: none;
-  margin: 0;
+  margin: 0 -0.6rem;   /* first link lines up with the business name when it wraps */
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
 }
 
 .nav-list a {
@@ -337,6 +349,17 @@ a:focus-visible,
   font-size: 1.05rem;
 }
 
+/* Hero with a photo (set "heroImage" in site.json). A dark layer of the brand color
+   sits on top of the photo so the white text stays easy to read (WCAG contrast). */
+.hero.has-image {
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--color-primary-dark) 88%, transparent),
+      color-mix(in srgb, var(--color-primary-dark) 62%, transparent)),
+    var(--hero-image) var(--hero-position, center) / cover no-repeat,
+    var(--color-primary-dark);
+}
+
 /* ===== Gallery ===== */
 .gallery {
   list-style: none;
@@ -353,6 +376,23 @@ a:focus-visible,
   object-fit: cover;
   width: 100%;
   background: var(--color-img-bg); /* shows while the image is still loading */
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+/* "Photo by NAME on Unsplash" under each picture */
+.gallery figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+}
+
+.gallery figcaption a,
+.photo-credits a {
+  color: inherit;
 }
 
 /* ===== Hours ===== */
@@ -442,6 +482,11 @@ a:focus-visible,
 
 .site-footer p {
   margin: 0.25rem 0;
+}
+
+.site-footer .photo-credits {
+  margin-top: 1rem;
+  font-size: 0.875rem;
 }
 
 /* ===== Hover only on devices with a real mouse (avoids "sticky" hover after a tap) ===== */

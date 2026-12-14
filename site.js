@@ -18,6 +18,25 @@ function isSafeUrl(url) {
   return typeof url === "string" && /^https:\/\//i.test(url.trim());
 }
 
+// Image paths: a local file ("images/x.webp") or a https:// link. No quotes or brackets,
+// so the value can safely go inside CSS url("...").
+function isSafeImage(src) {
+  return typeof src === "string" && (isSafeUrl(src) || /^[\w\-./]+$/.test(src)) && !/["'()\\\s]/.test(src);
+}
+
+// Builds "Photo by NAME on SOURCE" with links, from a credit in site.json:
+// { "name": "...", "profile": "https://...", "source": "Unsplash", "sourceUrl": "https://..." }
+function makeCredit(credit, prefix) {
+  const span = document.createElement("span");
+  span.append(prefix || "Photo by ");
+  span.append(isSafeUrl(credit.profile) ? makeLink(credit.name, credit.profile, "", true) : credit.name);
+  if (credit.source) {
+    span.append(" on ");
+    span.append(isSafeUrl(credit.sourceUrl) ? makeLink(credit.source, credit.sourceUrl, "", true) : credit.source);
+  }
+  return span;
+}
+
 // "+63 912 345 6789" -> "+639123456789" for tel: links
 function phoneForLink(phone) {
   return phone.replace(/[^\d+]/g, "");
@@ -70,6 +89,10 @@ function applyHead(s) {
   for (const [key, cssName] of Object.entries(cssNames)) {
     if (s.colors[key]) document.documentElement.style.setProperty(cssName, s.colors[key]);
   }
+
+  // Corner roundness for cards, photos and boxes, for example "4px" (sharp) or "20px" (soft)
+  const radius = s.style && s.style.radius;
+  if (/^\d{1,2}(px|rem)$/.test(radius || "")) document.documentElement.style.setProperty("--radius", radius);
 
   if (s.fonts.body) document.documentElement.style.setProperty("--font-body", s.fonts.body);
   if (s.fonts.heading) document.documentElement.style.setProperty("--font-heading", s.fonts.heading);
@@ -188,7 +211,9 @@ function fillGallery(s) {
 
   const list = document.getElementById("gallery-list");
   images.forEach((image) => {
+    if (!isSafeImage(image.src)) return;
     const li = document.createElement("li");
+    const figure = document.createElement("figure");
     const img = document.createElement("img");
     img.src = image.src;
     img.alt = image.alt || "";
@@ -196,15 +221,44 @@ function fillGallery(s) {
     img.height = 450;
     img.loading = "lazy";
     img.decoding = "async";
-    li.append(img);
+    figure.append(img);
+
+    // Photo credit under the picture (for Unsplash / Pexels photos)
+    if (image.credit && image.credit.name) {
+      const caption = document.createElement("figcaption");
+      caption.append(makeCredit(image.credit));
+      figure.append(caption);
+    }
+    li.append(figure);
     list.append(li);
   });
+}
+
+// ---------- 6b. Big background photo behind the top (hero) section ----------
+
+function fillHeroImage(s) {
+  const hero = s.business.heroImage;
+  if (!hero || !isSafeImage(hero.src)) return;
+
+  const section = document.querySelector(".hero");
+  section.style.setProperty("--hero-image", 'url("' + hero.src + '")');
+  if (hero.position) section.style.setProperty("--hero-position", hero.position);
+  section.classList.add("has-image");
+
+  // The hero photo is decoration (no alt text), so its credit goes in the footer.
+  if (hero.credit && hero.credit.name) {
+    const p = document.getElementById("photo-credits");
+    p.append(makeCredit(hero.credit, "Top photo by "), ". ");
+    if (s.gallery.images && s.gallery.images.some((i) => i.credit)) p.append("Gallery photos are credited under each picture.");
+    p.hidden = false;
+  }
 }
 
 // ---------- 7. Menu / products / services from menu.json ----------
 
 function formatPrice(price, m) {
-  return price === 0 ? m.freeLabel || "Free" : (m.currency || "") + price;
+  // toLocaleString adds the comma: 1500 -> "1,500"
+  return price === 0 ? m.freeLabel || "Free" : (m.currency || "") + Number(price).toLocaleString("en-PH");
 }
 
 function createMenuItem(item, m) {
@@ -321,6 +375,7 @@ async function buildSite() {
     fillSocial(s);
     fillHours(s);
     fillGallery(s);
+    fillHeroImage(s);
     fillFooter(s);
     const menuDone = fillMenu(s); // menu loads its own file; nav can be built meanwhile
     fillNav(s);
