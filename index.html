@@ -53,34 +53,21 @@
         <div class="menu-grid">
           <div class="menu-group">
             <h3>Ulam (Viands)</h3>
-            <ul class="menu-list">
-              <li><span class="dish">Pork Adobo</span><span class="price">₱75</span></li>
-              <li><span class="dish">Chicken Adobo</span><span class="price">₱70</span></li>
-              <li><span class="dish">Sinigang na Baboy</span><span class="price">₱85</span></li>
-              <li><span class="dish">Lechon Kawali</span><span class="price">₱95</span></li>
-              <li><span class="dish">Pancit Canton</span><span class="price">₱60</span></li>
-              <li><span class="dish">Tinolang Manok</span><span class="price">₱75</span></li>
-              <li><span class="dish">Ginataang Kalabasa</span><span class="price">₱50</span></li>
-              <li><span class="dish">Fried Fish (Bangus)</span><span class="price">₱80</span></li>
-              <li><span class="dish">Tortang Talong</span><span class="price">₱45</span></li>
+            <!-- Menu items come from menu.json (built by menu.js). Edit prices there, not here. -->
+            <ul class="menu-list" data-category="ulam">
+              <li class="menu-status">Loading menu…</li>
             </ul>
           </div>
 
           <div class="menu-group">
             <h3>Kan-on &amp; Extras</h3>
-            <ul class="menu-list">
-              <li><span class="dish">Plain Rice</span><span class="price">₱15</span></li>
-              <li><span class="dish">Puso (hanging rice)</span><span class="price">₱10</span></li>
-              <li><span class="dish">Garlic Rice</span><span class="price">₱25</span></li>
-              <li><span class="dish">Extra Sabaw (soup)</span><span class="price">Libre!</span></li>
+            <ul class="menu-list" data-category="extras">
+              <li class="menu-status">Loading menu…</li>
             </ul>
 
             <h3>Drinks</h3>
-            <ul class="menu-list">
-              <li><span class="dish">Softdrinks (bottle)</span><span class="price">₱25</span></li>
-              <li><span class="dish">Iced Tea (glass)</span><span class="price">₱20</span></li>
-              <li><span class="dish">Buko Juice</span><span class="price">₱35</span></li>
-              <li><span class="dish">Bottled Water</span><span class="price">₱15</span></li>
+            <ul class="menu-list" data-category="drinks">
+              <li class="menu-status">Loading menu…</li>
             </ul>
           </div>
         </div>
@@ -147,5 +134,6 @@
     </div>
   </footer>
 
+  <script src="menu.js" defer></script>
 </body>
 </html>

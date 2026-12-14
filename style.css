@@ -252,6 +252,32 @@ a:focus-visible,
   flex: 1;
 }
 
+.dish-name {
+  display: block;
+}
+
+.dish-desc {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--brown-soft);
+  line-height: 1.4;
+}
+
+/* items marked "available": false in menu.json */
+.sold-out .dish-name {
+  text-decoration: line-through;
+}
+
+.sold-out .dish,
+.sold-out .price {
+  opacity: 0.55;
+}
+
+.menu-status {
+  color: var(--brown-soft);
+  font-style: italic;
+}
+
 .price {
   font-weight: 800;
   color: var(--red);

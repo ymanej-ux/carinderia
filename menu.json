@@ -1,0 +1,21 @@
+[
+  { "name": "Pork Adobo", "description": "Pork simmered in soy sauce, vinegar and garlic.", "price": 75, "category": "ulam", "available": true },
+  { "name": "Chicken Adobo", "description": "Tender chicken in classic adobo sauce.", "price": 70, "category": "ulam", "available": true },
+  { "name": "Sinigang na Baboy", "description": "Sour tamarind soup with pork and vegetables.", "price": 85, "category": "ulam", "available": true },
+  { "name": "Lechon Kawali", "description": "Crispy fried pork belly with sawsawan.", "price": 95, "category": "ulam", "available": true },
+  { "name": "Pancit Canton", "description": "Stir-fried noodles with vegetables and meat.", "price": 60, "category": "ulam", "available": true },
+  { "name": "Tinolang Manok", "description": "Ginger chicken soup with papaya and malunggay.", "price": 75, "category": "ulam", "available": true },
+  { "name": "Ginataang Kalabasa", "description": "Squash and string beans in coconut milk.", "price": 50, "category": "ulam", "available": true },
+  { "name": "Fried Fish (Bangus)", "description": "Crispy fried milkfish.", "price": 80, "category": "ulam", "available": true },
+  { "name": "Tortang Talong", "description": "Eggplant omelette.", "price": 45, "category": "ulam", "available": true },
+
+  { "name": "Plain Rice", "description": "One cup of steamed rice.", "price": 15, "category": "extras", "available": true },
+  { "name": "Puso (hanging rice)", "description": "Rice cooked in woven coconut leaves.", "price": 10, "category": "extras", "available": true },
+  { "name": "Garlic Rice", "description": "Fried rice with toasted garlic.", "price": 25, "category": "extras", "available": true },
+  { "name": "Extra Sabaw (soup)", "description": "Free extra soup with your order.", "price": 0, "category": "extras", "available": true },
+
+  { "name": "Softdrinks (bottle)", "description": "Ice-cold, regular bottle.", "price": 25, "category": "drinks", "available": true },
+  { "name": "Iced Tea (glass)", "description": "House-made, sweet and cold.", "price": 20, "category": "drinks", "available": true },
+  { "name": "Buko Juice", "description": "Fresh young coconut juice.", "price": 35, "category": "drinks", "available": true },
+  { "name": "Bottled Water", "description": "500 ml.", "price": 15, "category": "drinks", "available": true }
+]
