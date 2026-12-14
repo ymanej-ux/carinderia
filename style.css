@@ -1,0 +1,373 @@
+/* ===== ChaCha Carinderia ===== */
+/* Mobile-first: base styles are for phones, wider screens are added with min-width media queries. */
+
+:root {
+  --red: #b5411f;        /* adobo / terracotta */
+  --red-dark: #8f3014;
+  --mustard: #e8a33d;    /* kalabasa yellow */
+  --cream: #fff8ee;      /* rice white */
+  --cream-alt: #fbeedb;
+  --brown: #3a2418;      /* text */
+  --brown-soft: #6b4a38;
+  --radius: 12px;
+  --tap: 48px;           /* minimum tap target size */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* so the sticky header does not cover section titles */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--brown);
+  background: var(--cream);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: var(--red-dark);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  background: var(--brown);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--red);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.6rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  width: 100%;  /* full-width on phones: easy to tap with a thumb */
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #1877f2; /* Facebook blue so people recognise it */
+  color: #fff;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(232, 163, 61, 0.45), transparent 55%),
+    linear-gradient(160deg, #c65a2e, var(--red-dark));
+  color: #fff;
+  padding: 3rem 0 3.25rem;
+}
+
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #ffe2b3;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+}
+
+.hero-actions,
+.find-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero .btn-primary {
+  background: var(--mustard);
+  color: var(--brown);
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background: var(--cream-alt);
+}
+
+.section-intro,
+.note {
+  color: var(--brown-soft);
+  margin: 0 0 1.5rem;
+}
+
+.note {
+  margin-top: 1.25rem;
+}
+
+/* ===== Menu ===== */
+.menu-group h3:first-child {
+  margin-top: 0;
+}
+
+.menu-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.menu-group {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(58, 36, 24, 0.08);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed #e6d3bb;
+}
+
+.menu-list li:last-child {
+  border-bottom: 0;
+}
+
+/* dish name takes the free space, so the price sits on the right */
+.dish {
+  flex: 1;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.combo {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--mustard);
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.gallery img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  background: #e9cfae; /* shows while the image is still loading */
+}
+
+/* ===== Hours ===== */
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(58, 36, 24, 0.08);
+}
+
+.hours th,
+.hours td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #f0e2cf;
+}
+
+.hours tr:last-child th,
+.hours tr:last-child td {
+  border-bottom: 0;
+}
+
+.hours td {
+  font-weight: 700;
+  color: var(--red);
+  text-align: right;
+}
+
+/* ===== Location ===== */
+.address {
+  font-style: normal;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.2rem 0.6rem;
+  background: #fff3c4;
+  border: 1px solid var(--mustard);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--brown);
+  color: #f3e3cf;
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ===== Hover only on devices with a real mouse (avoids "sticky" hover after a tap) ===== */
+@media (hover: hover) {
+  .btn:hover { filter: brightness(1.08); }
+  .nav-list a:hover { text-decoration: underline; }
+}
+
+/* ===== Tablet and up ===== */
+@media (min-width: 640px) {
+  .hero { padding: 4.5rem 0; }
+  .hero h1 { font-size: 3rem; }
+
+  .btn { width: auto; }
+
+  .hero-actions,
+  .find-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+
+  .gallery { gap: 1rem; }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 960px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
