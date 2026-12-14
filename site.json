@@ -1,0 +1,91 @@
+{
+  "business": {
+    "name": "ChaCha Carinderia",
+    "shortName": "ChaCha",
+    "kicker": "Montana, Baclayon · Since 2020",
+    "heroText": "Lutong bahay like Lola used to make. Mainit pa ang kan-on, bagong luto ang ulam. Busog ka, sulit pa!",
+    "heroButton": "See today's menu",
+    "pageTitle": "ChaCha Carinderia | Home-cooked lutong bahay in Baclayon, Bohol",
+    "metaDescription": "ChaCha Carinderia in Montana, Baclayon, Bohol. Lutong bahay na adobo, sinigang, lechon kawali and more. Busog ka, sulit pa!",
+    "location": "Baclayon, Bohol",
+    "language": "en"
+  },
+
+  "contact": {
+    "phone": "+63 900 000 0000",
+    "phoneIsPlaceholder": true,
+    "email": "",
+    "messengerUsername": "chachacarinderia"
+  },
+
+  "address": {
+    "navLabel": "Find us",
+    "title": "Find Us",
+    "lines": ["123 Placeholder Street, Brgy. Montana", "Baclayon, Bohol 6301"],
+    "mapsQuery": "123 Placeholder Street, Montana, Baclayon, Bohol",
+    "isPlaceholder": true,
+    "note": "Gusto mo mag-order para sa party o meeting? Message us, we do bilao orders too!"
+  },
+
+  "hours": {
+    "navLabel": "Hours",
+    "title": "Opening Hours",
+    "rows": [
+      { "days": "Monday – Saturday", "time": "6:00 AM – 8:00 PM" },
+      { "days": "Sunday", "time": "7:00 AM – 2:00 PM" }
+    ],
+    "note": "Agahan, paniudto, panihapon, naa mi! Come early for the best ulam, dali ra mahurot."
+  },
+
+  "social": {
+    "facebook": "https://www.facebook.com/chachacarinderia",
+    "instagram": "",
+    "tiktok": ""
+  },
+
+  "colors": {
+    "primary": "#b5411f",
+    "primaryDark": "#8f3014",
+    "accent": "#e8a33d",
+    "background": "#fff8ee",
+    "backgroundAlt": "#fbeedb",
+    "text": "#3a2418",
+    "textSoft": "#6b4a38"
+  },
+
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "heading": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "googleFontsUrl": ""
+  },
+
+  "menu": {
+    "navLabel": "Menu",
+    "title": "Our Menu",
+    "intro": "Prices per order. Pwede ra mag-take out! Ask us about today's special.",
+    "groups": [
+      { "title": "Ulam (Viands)", "category": "ulam", "column": 1 },
+      { "title": "Kan-on & Extras", "category": "extras", "column": 2 },
+      { "title": "Drinks", "category": "drinks", "column": 2 }
+    ],
+    "highlightTitle": "Sulit Combo:",
+    "highlight": "any 1 ulam + 1 rice + iced tea, ₱99 only!",
+    "currency": "₱",
+    "freeLabel": "Libre!",
+    "soldOutLabel": "Ubos na"
+  },
+
+  "gallery": {
+    "title": "Lami kaayo! A look at our food",
+    "images": [
+      { "src": "images/adobo.svg", "alt": "Pork adobo in a bowl" },
+      { "src": "images/sinigang.svg", "alt": "Sinigang na baboy, sour tamarind soup" },
+      { "src": "images/lechon-kawali.svg", "alt": "Crispy lechon kawali with sawsawan" },
+      { "src": "images/pancit.svg", "alt": "Pancit canton with vegetables" }
+    ]
+  },
+
+  "footer": {
+    "note": "Salamat sa pag-anhi! Balik-balik mo ha."
+  }
+}

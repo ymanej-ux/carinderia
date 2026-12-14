@@ -1,79 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChaCha Carinderia | Home-cooked lutong bahay in Baclayon, Bohol</title>
-  <meta name="description" content="ChaCha Carinderia in Montana, Baclayon, Bohol. Lutong bahay na adobo, sinigang, lechon kawali and more. Busog ka, sulit pa!">
+  <!-- TEMPLATE: the title, description and colors are filled in from site.json by site.js.
+       Do not type business details in this file. See TEMPLATE.md. -->
+  <title>Loading…</title>
+  <meta name="description" content="">
   <meta name="theme-color" content="#b5411f">
   <link rel="stylesheet" href="style.css">
+  <!-- Without JavaScript the page cannot be filled in, so at least show the message below. -->
+  <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
 </head>
 <body>
 
-  <a class="skip-link" href="#menu">Skip to menu</a>
+  <a class="skip-link" href="#menu">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">ChaCha</a>
+      <a class="brand" href="#top" data-site="business.shortName"></a>
       <nav aria-label="Main">
-        <ul class="nav-list">
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#hours">Hours</a></li>
-          <li><a href="#find-us">Find us</a></li>
-        </ul>
+        <ul class="nav-list" id="nav-list"></ul>
       </nav>
     </div>
   </header>
 
   <main id="top">
 
+    <noscript>
+      <p class="container load-error">Please turn on JavaScript to see this website.</p>
+    </noscript>
+    <p class="container load-error" id="load-error" hidden>
+      Sorry, this page could not load. Please refresh, or try again in a few minutes.
+    </p>
+
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <p class="hero-kicker">Montana, Baclayon · Since 2020</p>
-        <h1>ChaCha Carinderia</h1>
-        <p class="hero-text">
-          Lutong bahay like Lola used to make. Mainit pa ang kan-on, bagong luto ang ulam.
-          Busog ka, sulit pa!
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#menu">See today's menu</a>
-          <!-- PLACEHOLDER: replace "chachacarinderia" with the real Facebook Page username -->
-          <a class="btn btn-secondary" href="https://m.me/chachacarinderia" target="_blank" rel="noopener">Message us on Facebook</a>
+        <p class="hero-kicker" data-site="business.kicker"></p>
+        <h1 data-site="business.name"></h1>
+        <p class="hero-text" data-site="business.heroText"></p>
+        <div class="hero-actions" id="hero-contact">
+          <a class="btn btn-primary" href="#menu" data-site="business.heroButton"></a>
+          <!-- Call and Messenger buttons are added here by site.js -->
         </div>
       </div>
     </section>
 
-    <!-- MENU -->
+    <!-- MENU / PRODUCTS / SERVICES (items come from menu.json) -->
     <section id="menu" class="section">
       <div class="container">
-        <h2>Our Menu</h2>
-        <p class="section-intro">Prices per order. Pwede ra mag-take out! Ask us about today's special.</p>
-
-        <div class="menu-grid">
-          <div class="menu-group">
-            <h3>Ulam (Viands)</h3>
-            <!-- Menu items come from menu.json (built by menu.js). Edit prices there, not here. -->
-            <ul class="menu-list" data-category="ulam">
-              <li class="menu-status">Loading menu…</li>
-            </ul>
-          </div>
-
-          <div class="menu-group">
-            <h3>Kan-on &amp; Extras</h3>
-            <ul class="menu-list" data-category="extras">
-              <li class="menu-status">Loading menu…</li>
-            </ul>
-
-            <h3>Drinks</h3>
-            <ul class="menu-list" data-category="drinks">
-              <li class="menu-status">Loading menu…</li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="combo">
-          <strong>Sulit Combo:</strong> any 1 ulam + 1 rice + iced tea, <strong>₱99</strong> only!
+        <h2 data-site="menu.title"></h2>
+        <p class="section-intro" data-site="menu.intro"></p>
+        <div class="menu-grid" id="menu-grid"></div>
+        <p class="combo" id="menu-highlight">
+          <strong data-site="menu.highlightTitle"></strong>
+          <span data-site="menu.highlight"></span>
         </p>
       </div>
     </section>
@@ -81,47 +63,31 @@
     <!-- GALLERY -->
     <section id="gallery" class="section section-alt">
       <div class="container">
-        <h2>Lami kaayo! A look at our food</h2>
-        <!-- PLACEHOLDER images: replace the files in /images with real food photos (WebP, about 600×450) -->
-        <ul class="gallery">
-          <li><img src="images/adobo.svg" alt="Pork adobo in a bowl" width="600" height="450" loading="lazy" decoding="async"></li>
-          <li><img src="images/sinigang.svg" alt="Sinigang na baboy, sour tamarind soup" width="600" height="450" loading="lazy" decoding="async"></li>
-          <li><img src="images/lechon-kawali.svg" alt="Crispy lechon kawali with sawsawan" width="600" height="450" loading="lazy" decoding="async"></li>
-          <li><img src="images/pancit.svg" alt="Pancit canton with vegetables" width="600" height="450" loading="lazy" decoding="async"></li>
-        </ul>
+        <h2 data-site="gallery.title"></h2>
+        <ul class="gallery" id="gallery-list"></ul>
       </div>
     </section>
 
     <!-- HOURS -->
     <section id="hours" class="section">
       <div class="container">
-        <h2>Opening Hours</h2>
+        <h2 data-site="hours.title"></h2>
         <table class="hours">
-          <tbody>
-            <tr><th scope="row">Monday – Saturday</th><td>6:00 AM – 8:00 PM</td></tr>
-            <tr><th scope="row">Sunday</th><td>7:00 AM – 2:00 PM</td></tr>
-          </tbody>
+          <tbody id="hours-rows"></tbody>
         </table>
-        <p class="note">Agahan, paniudto, panihapon, naa mi! Come early for the best ulam, dali ra mahurot.</p>
+        <p class="note" data-site="hours.note"></p>
       </div>
     </section>
 
-    <!-- LOCATION -->
+    <!-- LOCATION AND CONTACT -->
     <section id="find-us" class="section section-alt">
       <div class="container">
-        <h2>Find Us</h2>
-        <!-- PLACEHOLDER address: replace with the real address (also update the Maps link below) -->
-        <address class="address">
-          123 Placeholder Street, Brgy. Montana<br>
-          Baclayon, Bohol 6301
-        </address>
-        <p class="placeholder-tag">Placeholder address: not a real location yet.</p>
-        <div class="find-actions">
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=123+Placeholder+Street+Montana+Baclayon+Bohol" target="_blank" rel="noopener">Open in Google Maps</a>
-          <!-- PLACEHOLDER: replace "chachacarinderia" with the real Facebook Page username -->
-          <a class="btn btn-secondary" href="https://m.me/chachacarinderia" target="_blank" rel="noopener">Message us on Facebook</a>
-        </div>
-        <p class="note">Gusto mo mag-order para sa party o meeting? Message us, we do bilao orders too!</p>
+        <h2 data-site="address.title"></h2>
+        <address class="address" id="address-lines"></address>
+        <p class="placeholder-tag" id="placeholder-tag"></p>
+        <div class="find-actions" id="find-actions"></div>
+        <p class="note" data-site="address.note"></p>
+        <ul class="social-links" id="social-links" aria-label="Social media"></ul>
       </div>
     </section>
 
@@ -129,11 +95,11 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 ChaCha Carinderia · Baclayon, Bohol</p>
-      <p>Salamat sa pag-anhi! Balik-balik mo ha.</p>
+      <p id="footer-copy"></p>
+      <p data-site="footer.note"></p>
     </div>
   </footer>
 
-  <script src="menu.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>
