@@ -46,9 +46,11 @@
       "PowerShell(Install-Module *)",
 
       "Bash(git push *)",
+      "Bash(git -C * push)",
       "Bash(git -C * push *)",
       "Bash(gh *)",
       "PowerShell(git push *)",
+      "PowerShell(git -C * push)",
       "PowerShell(git -C * push *)",
       "PowerShell(gh *)"
     ]
